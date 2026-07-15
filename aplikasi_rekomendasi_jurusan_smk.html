@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rekomendasi Minat Jurusan - SMK Muhammadiyah 1 Randublatung</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome untuk Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0284c7 100%);
+        }
+        .animate-pulse-slow {
+            animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col selection:bg-blue-500 selection:text-white">
+
+    <!-- Header / Navigation Bar -->
+    <header class="gradient-bg text-white shadow-xl sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-white p-2 rounded-xl shadow-md flex items-center justify-center w-12 h-12 shrink-0">
+                    <!-- Icon Pengganti Lambang Muhammadiyah (Matahari Sinar 12) -->
+                    <i class="fa-solid fa-sun text-amber-500 text-2xl animate-spin-slow" style="animation-duration: 20s;"></i>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">SMK MUHAMMADIYAH 1</h1>
+                    <p class="text-xs text-sky-300 font-bold tracking-widest uppercase">Randublatung</p>
+                </div>
+            </div>
+            <nav class="flex bg-white/10 p-1 rounded-full border border-white/10">
+                <button onclick="switchTab('beranda')" id="btn-beranda" class="tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition bg-white/20 text-white shadow-sm">
+                    <i class="fa-solid fa-house mr-1"></i> Beranda
+                </button>
+                <button onclick="switchTab('kuis')" id="btn-kuis" class="tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition text-sky-100 hover:bg-white/5">
+                    <i class="fa-solid fa-clipboard-question mr-1"></i> Tes Minat
+                </button>
+                <button onclick="switchTab('jurusan')" id="btn-jurusan" class="tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition text-sky-100 hover:bg-white/5">
+                    <i class="fa-solid fa-graduation-cap mr-1"></i> Jurusan
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6 sm:py-10">
+        
+        <!-- TAB 1: BERANDA -->
+        <section id="tab-beranda" class="tab-content space-y-10">
+            <!-- Hero Banner -->
+            <div class="gradient-bg rounded-3xl text-white p-6 sm:p-12 shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="absolute -right-20 -bottom-20 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl"></div>
+                <div class="absolute -left-20 -top-20 w-80 h-80 bg-sky-400/20 rounded-full blur-3xl"></div>
+                
+                <div class="space-y-5 max-w-xl z-10 text-center md:text-left">
+                    <span class="inline-flex items-center gap-1.5 bg-amber-400/20 text-amber-300 text-xs font-bold px-3 py-1.5 rounded-full border border-amber-400/30 uppercase tracking-wider">
+                        <i class="fa-solid fa-compass"></i> Navigasi Karir Masa Depan
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight">
+                        Temukan Jurusan Impianmu Bersama Kami!
+                    </h2>
+                    <p class="text-sky-100 text-sm sm:text-base leading-relaxed">
+                        Gunakan sistem analisis minat terbaru kami yang dirancang dengan <strong class="text-amber-400">20 indikator kuis</strong> untuk memetakan bakat alamimu ke program studi terbaik di SMK Muhammadiyah 1 Randublatung.
+                    </p>
+                    <div class="pt-2 flex flex-wrap justify-center md:justify-start gap-3">
+                        <button onclick="switchTab('kuis')" class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold px-6 py-3.5 rounded-xl transition shadow-lg hover:shadow-amber-400/20 flex items-center gap-2 transform active:scale-95">
+                            <i class="fa-solid fa-play-circle text-lg"></i> Mulai Tes Akurat (20 Soal)
+                        </button>
+                        <button onclick="switchTab('jurusan')" class="bg-white/10 hover:bg-white/25 border border-white/20 text-white font-bold px-6 py-3.5 rounded-xl transition flex items-center gap-2">
+                            <i class="fa-solid fa-list-ul"></i> Eksplorasi Jurusan
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Ilustrasi Seni Kreatif SVG -->
+                <div class="w-full max-w-[280px] md:max-w-[340px] z-10 flex items-center justify-center">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto drop-shadow-2xl">
+                        <defs>
+                            <linearGradient id="glow" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#38bdf8;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#1d4ed8;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        <circle cx="100" cy="100" r="85" fill="none" stroke="url(#glow)" stroke-width="2" stroke-dasharray="10 5" class="animate-spin-slow" style="animation-duration: 40s;" />
+                        <rect x="65" y="55" width="70" height="90" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="4" />
+                        <line x1="80" y1="75" x2="120" y2="75" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" />
+                        <line x1="80" y1="90" x2="110" y2="90" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
+                        <line x1="80" y1="105" x2="120" y2="105" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" />
+                        <circle cx="100" cy="128" r="6" fill="#10b981" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Mengapa Harus SMK Muhammadiyah 1 Randublatung? -->
+            <div class="space-y-6">
+                <div class="text-center space-y-2">
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-800">Kenapa Memilih Kami?</h3>
+                    <p class="text-slate-500 text-sm max-w-lg mx-auto">Kami mengedepankan kualitas pengajaran yang adaptif dengan dunia kerja modern dan jaminan mutu industri.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition flex gap-4">
+                        <div class="bg-blue-100 text-blue-600 p-4 rounded-2xl h-fit shrink-0">
+                            <i class="fa-solid fa-building-circle-check text-2xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800 mb-1">Kelas Industri Premium</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Belajar langsung dengan kurikulum standar perusahaan multi-nasional seperti HINO, Gamelab.id, dan MD Mall.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition flex gap-4">
+                        <div class="bg-amber-100 text-amber-600 p-4 rounded-2xl h-fit shrink-0">
+                            <i class="fa-solid fa-gears text-2xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800 mb-1">Fasilitas Praktek Unggulan</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Bengkel otomotif berskala penuh, lab komputer mutakhir, dan sarana ibadah representatif.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition flex gap-4">
+                        <div class="bg-emerald-100 text-emerald-600 p-4 rounded-2xl h-fit shrink-0">
+                            <i class="fa-solid fa-graduation-cap text-2xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800 mb-1">Penyaluran Lulusan Cepat</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Bimbingan Karir (BKK) yang aktif menyalurkan alumni ke dunia kerja lokal, nasional, hingga internasional.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kelas Industri Overview -->
+            <div class="bg-gradient-to-r from-blue-500/10 to-indigo-500/5 rounded-3xl p-6 sm:p-8 border border-blue-100/50">
+                <h3 class="text-lg sm:text-xl font-bold text-slate-800 mb-6 flex items-center gap-2">
+                    <i class="fa-solid fa-award text-amber-500 text-xl"></i> Kolaborasi Industri Unggulan Kami
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- TKR - Hino -->
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <span class="bg-red-50 text-red-600 text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider block w-fit">Teknik Kendaraan Ringan</span>
+                            <h4 class="font-bold text-slate-800 text-base flex items-center justify-between">
+                                Kelas Industri HINO <i class="fa-solid fa-truck text-red-500"></i>
+                            </h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Kurikulum resmi dan materi pelatihan dari PT Hino Motors Sales Indonesia, menggarap teknologi truk, bus, dan otomotif komersial diesel berkapasitas besar.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- TKJ - Gamelab.id -->
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <span class="bg-blue-50 text-blue-600 text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider block w-fit">Teknik Komputer Jaringan</span>
+                            <h4 class="font-bold text-slate-800 text-base flex items-center justify-between">
+                                Gamelab.id (IT Developer) <i class="fa-solid fa-gamepad text-blue-500"></i>
+                            </h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Pembelajaran coding, pembuatan game interaktif 2D/3D, dan desain grafis profesional langsung dibimbing oleh mentor developer industri digital kreatif.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- TKJ - MD Mall -->
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <span class="bg-emerald-50 text-emerald-600 text-[10px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider block w-fit">Teknik Komputer Jaringan</span>
+                            <h4 class="font-bold text-slate-800 text-base flex items-center justify-between">
+                                MD MALL (E-Commerce) <i class="fa-solid fa-store text-emerald-500"></i>
+                            </h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Pembelajaran sistem Point of Sales (POS), manajemen server e-commerce, administrasi retail modern, serta infrastruktur teknologi informasi logistik retail.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: KUIS MINAT JURUSAN (20 SOAL) -->
+        <section id="tab-kuis" class="tab-content hidden space-y-6">
+            <div class="max-w-2xl mx-auto">
+                <!-- Welcome/Start Card -->
+                <div id="quiz-start" class="bg-white p-6 sm:p-10 rounded-3xl shadow-lg border border-slate-100 text-center space-y-6">
+                    <div class="w-24 h-24 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mx-auto text-4xl animate-bounce" style="animation-duration: 3s;">
+                        <i class="fa-solid fa-compass-drafting"></i>
+                    </div>
+                    <div class="space-y-3">
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-800">Mulai Tes Minat Jurusan</h3>
+                        <p class="text-slate-600 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
+                            Kami telah menyusun <strong class="text-blue-600">20 Pertanyaan Spesifik</strong> seputar kesukaan, minat praktis, dan cara berpikirmu untuk memetakan jurusan yang paling selaras dengan mimpimu.
+                        </p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-2xl text-left text-xs text-slate-500 space-y-1.5 max-w-md mx-auto">
+                        <p class="font-bold text-slate-700"><i class="fa-solid fa-info-circle mr-1"></i> Informasi Tes:</p>
+                        <p>• Estimasi pengerjaan: 3 - 5 menit.</p>
+                        <p>• Jawablah dengan jujur sesuai apa yang kamu rasakan paling nyaman.</p>
+                        <p>• Sistem akan menghitung akumulasi bobot dari 20 pertanyaan untuk hasil paling akurat.</p>
+                    </div>
+                    <button onclick="startQuiz()" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-extrabold px-10 py-4 rounded-xl transition shadow-lg active:scale-95">
+                        Mulai Tes Minat Sekarang <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+
+                <!-- Quiz Card -->
+                <div id="quiz-card" class="bg-white rounded-3xl shadow-lg border border-slate-100 overflow-hidden hidden">
+                    <!-- Progress Bar -->
+                    <div class="bg-slate-100 h-2.5 w-full">
+                        <div id="quiz-progress" class="bg-blue-600 h-full transition-all duration-300" style="width: 5%;"></div>
+                    </div>
+                    <div class="p-6 sm:p-10 space-y-6">
+                        <!-- Question Header -->
+                        <div class="flex justify-between items-center text-xs sm:text-sm text-slate-400 font-semibold">
+                            <span>PERTANYAAN <span id="current-question-num" class="text-blue-600 font-extrabold">1</span> DARI <span id="total-questions-num">20</span></span>
+                            <span id="quiz-percent" class="bg-slate-100 text-slate-700 px-2 py-1 rounded">5%</span>
+                        </div>
+                        
+                        <!-- Question Text -->
+                        <h4 id="question-text" class="text-lg sm:text-xl font-bold text-slate-800 leading-snug">
+                            Loading pertanyaan...
+                        </h4>
+
+                        <!-- Answer Options -->
+                        <div id="quiz-options" class="grid grid-cols-1 gap-3.5 pt-2">
+                            <!-- Options akan digenerate dinamis -->
+                        </div>
+
+                        <!-- Back Button & Info -->
+                        <div class="pt-6 border-t border-slate-100 flex justify-between items-center">
+                            <button id="btn-prev-question" onclick="prevQuestion()" class="text-slate-500 hover:text-slate-800 text-sm font-bold flex items-center gap-1.5 transition">
+                                <i class="fa-solid fa-chevron-left"></i> Sebelumnya
+                            </button>
+                            <span class="text-xs text-slate-400 italic">Jawaban akan disimpan otomatis.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Result Card -->
+                <div id="quiz-result" class="bg-white p-6 sm:p-10 rounded-3xl shadow-lg border border-slate-100 hidden space-y-8">
+                    <div class="text-center space-y-3">
+                        <span class="bg-emerald-100 text-emerald-700 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Hasil Analisis Minat</span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-800">Rekomendasi Jurusan Terbaik Untukmu</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">Kami mengalkulasi tanggapanmu dari 20 pertanyaan. Berikut urutan keselarasan minat potensimu:</p>
+                    </div>
+
+                    <!-- Chart/Score Results -->
+                    <div id="results-scores-container" class="space-y-4">
+                        <!-- Score Bars akan digenerate di sini -->
+                    </div>
+
+                    <!-- Highlight Rekomendasi Utama -->
+                    <div id="top-recommendation" class="bg-gradient-to-r from-blue-50 to-sky-50 border border-blue-100 rounded-2xl p-6 space-y-4">
+                        <h4 class="font-extrabold text-blue-900 text-base sm:text-lg flex items-center gap-2">
+                            <i class="fa-solid fa-star text-amber-500 animate-bounce"></i> Pilihan Utama: <span id="top-jurusan-title">Nama Jurusan</span>
+                        </h4>
+                        <p id="top-jurusan-desc" class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            Deskripsi ringkas jurusan utama yang direkomendasikan...
+                        </p>
+                        <div id="top-jurusan-industrial-alert" class="p-3 bg-white rounded-xl border border-blue-200/50 hidden">
+                            <!-- Informasi Kelas Industri Utama -->
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                        <button onclick="startQuiz()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-6 py-4 rounded-xl transition flex items-center justify-center gap-2 active:scale-95">
+                            <i class="fa-solid fa-rotate-left"></i> Ulangi Tes
+                        </button>
+                        <button onclick="viewJurusanDetailFromQuiz()" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-extrabold px-6 py-4 rounded-xl transition shadow-md flex items-center justify-center gap-2 active:scale-95">
+                            <i class="fa-solid fa-circle-info"></i> Pelajari Lebih Detail
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: DETAIL JURUSAN -->
+        <section id="tab-jurusan" class="tab-content hidden space-y-8">
+            <div class="text-center space-y-2 max-w-xl mx-auto">
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-800">Program Keahlian Kami</h3>
+                <p class="text-slate-500 text-sm">
+                    Silakan klik pada masing-masing tab jurusan untuk mengeksplorasi secara mendalam kurikulum belajar, kelas industri, dan peluang karir kerja setelah lulus.
+                </p>
+            </div>
+
+            <!-- Jurusan Tabs Selector -->
+            <div class="flex flex-wrap justify-center gap-2 border-b border-slate-200 pb-2">
+                <button onclick="selectJurusan('tkr')" id="btn-j-tkr" class="j-selector-btn px-4 py-3 font-bold text-xs sm:text-sm rounded-t-2xl border-b-2 border-blue-600 text-blue-600">
+                    Teknik Kendaraan Ringan (TKR)
+                </button>
+                <button onclick="selectJurusan('tab')" id="btn-j-tab" class="j-selector-btn px-4 py-3 font-bold text-xs sm:text-sm rounded-t-2xl border-b-2 border-transparent text-slate-500 hover:text-slate-800">
+                    Teknik Alat Berat (TAB)
+                </button>
+                <button onclick="selectJurusan('tsm')" id="btn-j-tsm" class="j-selector-btn px-4 py-3 font-bold text-xs sm:text-sm rounded-t-2xl border-b-2 border-transparent text-slate-500 hover:text-slate-800">
+                    Teknik Sepeda Motor (TSM)
+                </button>
+                <button onclick="selectJurusan('tkj')" id="btn-j-tkj" class="j-selector-btn px-4 py-3 font-bold text-xs sm:text-sm rounded-t-2xl border-b-2 border-transparent text-slate-500 hover:text-slate-800">
+                    Teknik Komputer & Jaringan (TKJ)
+                </button>
+            </div>
+
+            <!-- JURUSAN DETAIL DISPLAY -->
+            <div id="jurusan-detail" class="bg-white rounded-3xl shadow-md border border-slate-100 p-6 sm:p-10 space-y-8">
+                <!-- Detail Content akan ter-generate dinamis secara penuh -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 text-[11px] sm:text-xs py-8 border-t border-slate-800 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="text-center md:text-left space-y-1">
+                <p class="font-extrabold text-white text-sm">SMK Muhammadiyah 1 Randublatung</p>
+                <p>Jl. Jati No. 12, Randublatung, Kabupaten Blora, Jawa Tengah</p>
+            </div>
+            <div class="text-center md:text-right space-y-1">
+                <p>© 2026 SMK Muhammadiyah 1 Randublatung. All Rights Reserved.</p>
+                <p class="italic text-sky-400">"Maju Bersama, Islami, Unggul, Terampil, Mandiri"</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script Konten & Logika -->
+    <script>
+        // Data Detail Jurusan
+        const JURUSAN_DATA = {
+            tkr: {
+                id: 'tkr',
+                nama: 'Teknik Kendaraan Ringan',
+                singkatan: 'TKR',
+                icon: 'fa-solid fa-car-rear',
+                color: 'red',
+                ringkasan: 'Mengedepankan keahlian dalam melakukan diagnosa, pemeliharaan, serta perbaikan mesin mobil roda empat (bensin & diesel) sesuai standar kerja mekanik profesional.',
+                kelasIndustri: [
+                    {
+                        nama: 'Kelas Industri HINO',
+                        detail: 'Program kerjasama eksklusif dengan PT Hino Motors Sales Indonesia. Mempersiapkan siswa dengan keahlian khusus mesin diesel berkapasitas besar, sistem transmisi beban berat, pneumatic rem angin, serta pembacaan instrumen elektrikal sasis truk dan bus modern.',
+                        keuntungan: [
+                            'Praktek menggunakan Unit Truk Asli Hino di bengkel sekolah',
+                            'Magang industri terjamin di jaringan dealer/bengkel resmi Hino di seluruh Indonesia',
+                            'Mendapatkan sertifikat kualifikasi khusus berskala internasional langsung dari Hino'
+                        ]
+                    }
+                ],
+                pembelajaran: [
+                    'Sistem Kelistrikan Body dan Pengaman Mobil (PKKR)',
+                    'Teknologi Pemeliharaan Sasis & Transmisi Daya (PSTKR)',
+                    'Sistem Injeksi Mesin Bensin & Common Rail Diesel modern',
+                    'Alat Ukur Diagnostik Scanner Otomotif (OBD)'
+                ],
+                karir: [
+                    'Teknisi/Mekanik di Dealer Resmi (Hino, Toyota, Honda, Daihatsu)',
+                    'Service Advisor, Estimator Kerusakan, & Supervisor Bengkel',
+                    'Operator industri perakitan kendaraan (pabrik otomotif)',
+                    'Wirausaha Bengkel Mobil Mandiri & Spesialis Suku Cadang'
+                ]
+            },
+            tab: {
+                id: 'tab',
+                nama: 'Teknik Alat Berat',
+                singkatan: 'TAB',
+                icon: 'fa-solid fa-truck-monster',
+                color: 'amber',
+                ringkasan: 'Mempelajari prinsip kerja mekanikal berskala besar seperti hidrolik tekanan tinggi, mesin diesel turbo, sasis, transmisi, dan perawatan alat-alat berat sektor pertambangan, perkebunan, dan konstruksi jalan.',
+                kelasIndustri: null,
+                pembelajaran: [
+                    'Prinsip Sistem Hidrolik & Pneumatik Bertekanan Tinggi',
+                    'Pemeliharaan Engine Diesel Daya Besar (Caterpillar, Komatsu, dll.)',
+                    'Sistem Undercarriage (Roda Rantai) & Power Train transmisi daya',
+                    'Teknik Pengelasan Logam Tebal & Struktur Rangka Baja'
+                ],
+                karir: [
+                    'Mekanik Alat Berat di Perusahaan Tambang Batubara, Emas, & Nikel',
+                    'Teknisi Hidrolik & Maintenance di BUMN / Swasta sektor Konstruksi & Jalan Raya',
+                    'Mekanik Service di Perusahaan Agen Pemegang Merek Alat Berat (United Tractors, Trakindo)',
+                    'Operator Alat Berat Profesional berlisensi (SIO)'
+                ]
+            },
+            tsm: {
+                id: 'tsm',
+                nama: 'Teknik Sepeda Motor',
+                singkatan: 'TSM',
+                icon: 'fa-solid fa-motorcycle',
+                color: 'orange',
+                ringkasan: 'Menguasai keterampilan teknologi sepeda motor roda dua secara menyeluruh, mulai dari mesin transmisi matic/manual, kelistrikan pengapian modern, hingga sistem bahan bakar injeksi elektronik.',
+                kelasIndustri: null,
+                pembelajaran: [
+                    'Pemeliharaan Mesin Sepeda Motor (PEMS) & Tune-Up',
+                    'Sistem Injeksi Bahan Bakar Komputerisasi (EFI, PGM-FI, YMJET-FI)',
+                    'Kelistrikan Sepeda Motor & Sistem Starter Digital',
+                    'Analisis kerusakan suspensi dan penanganan roda sasis'
+                ],
+                karir: [
+                    'Mekanik Utama di Bengkel Resmi Agen Pemegang Merek (AHASS Honda, Yamaha, Suzuki)',
+                    'Wirausaha Bengkel Servis Motor Mandiri',
+                    'Modifikator & Spesialis Kelistrikan Sepeda Motor',
+                    'Penyedia suku cadang modifikasi dan distributor ban/sparepart'
+                ]
+            },
+            tkj: {
+                id: 'tkj',
+                nama: 'Teknik Komputer dan Jaringan',
+                singkatan: 'TKJ',
+                icon: 'fa-solid fa-network-wired',
+                color: 'blue',
+                ringkasan: 'Mempelajari administrasi server lokal/cloud, perakitan komputer, manajemen keamanan jaringan internet kabel dan nirkabel, serta pemrograman perangkat lunak dan bisnis online.',
+                kelasIndustri: [
+                    {
+                        nama: 'Kelas Industri Gamelab.id',
+                        detail: 'Kurikulum hasil sinkronisasi dengan PT Educa Sinergi Digital (Gamelab.id). Berfokus pada penyiapan talenta programmer digital, pembuatan game multiplatform, grafis animasi 2D/3D, dan pengerjaan proyek industri kreatif nyata.',
+                        keuntungan: [
+                            'Pelatihan langsung dari instruktur professional pengembang game Indonesia',
+                            'Mendapatkan Sertifikasi Kompetensi Resmi Standardisasi Gamelab.id',
+                            'Akses magang remote/onsite bersertifikat resmi industri'
+                        ]
+                    },
+                    {
+                        nama: 'Kelas Industri MD MALL',
+                        detail: 'Program integrasi teknologi e-commerce dan sistem digital retail modern bersama MD Mall. Menyiapkan kompetensi siswa dalam konfigurasi sistem kasir, admin server retail, infrastruktur jaringan toko modern, serta manajemen database produk e-commerce.',
+                        keuntungan: [
+                            'Praktek kerja lapangan (PKL) langsung di gerai & unit manajemen MD Mall',
+                            'Peluang karir langsung setelah lulus di jaringan IT Retail MD Mall',
+                            'Belajar kewirausahaan e-commerce berbasis teknologi web server'
+                        ]
+                    }
+                ],
+                pembelajaran: [
+                    'Administrasi Sistem Jaringan & Jaringan Nirkabel (MikroTik, Cisco)',
+                    'Pemrograman Dasar HTML, CSS, JS, Python, & Logika Koding',
+                    'Desain UI/UX & Pembuatan Game Interaktif 2D/3D',
+                    'Konfigurasi Cloud Computing & Server Data'
+                ],
+                karir: [
+                    'Network Engineer / Administrator Jaringan Internet Perusahaan',
+                    'Game Developer / Frontend Programmer di Game Studio',
+                    'IT Support, Teknisi Jaringan, & Spesialis Keamanan Siber',
+                    'Database Administrator & Pengelola IT Toko E-Commerce Retail'
+                ]
+            }
+        };
+
+        // Data 20 Pertanyaan Kuis
+        const QUIZ_QUESTIONS = [
+            {
+                q: "Apa aktivitas yang paling membuatmu merasa senang dan bersemangat saat melakukannya di rumah?",
+                options: [
+                    { text: "Mengamati komponen mesin mobil, membersihkan filter udara, atau merawat mobil keluarga.", code: "tkr" },
+                    { text: "Melihat struktur besi besar, merakit barang yang rumit, atau tertarik pada mesin hidrolik dongkrak.", code: "tab" },
+                    { text: "Membersihkan rantai, membongkar bodi motor, atau menguji kecepatan laju sepeda motor sendiri.", code: "tsm" },
+                    { text: "Bermain game di PC/HP, merakit kabel, atau mencari tahu cara kerja jaringan internet.", code: "tkj" }
+                ]
+            },
+            {
+                q: "Ketika berada di jalan raya dan melihat ekskavator atau crane besar bekerja di proyek jalan, apa reaksimu?",
+                options: [
+                    { text: "Biasa saja, saya lebih tertarik melihat bentuk desain mobil sedan atau SUV yang lewat.", code: "tkr" },
+                    { text: "Sangat terpukau! Penasaran bagaimana lengan besi baja raksasa itu bisa mengangkat beton tanpa roboh.", code: "tab" },
+                    { text: "Lebih senang memperhatikan motor sport yang melesat kencang dengan suara knalpotnya.", code: "tsm" },
+                    { text: "Berpikir apakah alat konstruksi besar itu bisa diprogram agar bekerja otomatis dengan sensor komputer.", code: "tkj" }
+                ]
+            },
+            {
+                q: "Bayangkan WiFi di rumahmu tiba-tiba tidak bisa terhubung ke internet, apa tindakan spontanmu?",
+                options: [
+                    { text: "Membiarkannya dan memilih pergi ke luar bermain dengan teman.", code: "tkr" },
+                    { text: "Membiarkan orang rumah yang memperbaikinya, saya tidak terlalu tertarik.", code: "tab" },
+                    { text: "Lebih baik menggunakan paket data HP saja sembari memandangi motor kesayangan.", code: "tsm" },
+                    { text: "Mencoba masuk ke halaman pengaturan router IP, me-restart modem, dan memeriksa sambungan kabel LAN.", code: "tkj" }
+                ]
+            },
+            {
+                q: "Buku, artikel, atau video YouTube jenis apa yang paling sering masuk dalam beranda pencarianmu?",
+                options: [
+                    { text: "Review mobil baru, drag race mobil bertenaga diesel/bensin, atau restorasi mobil tua.", code: "tkr" },
+                    { text: "Dokumentasi tambang batubara terbuka, unboxing mainan ekskavator hidrolik, atau mega proyek jembatan.", code: "tab" },
+                    { text: "Vlog touring motor, modifikasi knalpot/bodi motor, atau aksi kejuaraan balap MotoGP.", code: "tsm" },
+                    { text: "Review rakitan PC gaming, tutorial coding/bikin web, info perkembangan kecerdasan buatan (AI).", code: "tkj" }
+                ]
+            },
+            {
+                q: "Jika diberi kesempatan membuka usaha sendiri di masa depan dengan modal tak terbatas, bisnis apa yang kamu pilih?",
+                options: [
+                    { text: "Mendirikan bengkel modifikasi mobil, jasa cuci mobil modern, dan servis mesin mobil berkelas.", code: "tkr" },
+                    { text: "Membuka usaha persewaan alat berat, penyedia sparepart mesin ekskavator, atau kontraktor tambang.", code: "tab" },
+                    { text: "Membuka bengkel resmi sepeda motor, modifikasi motor balap, atau toko variasi aksesoris motor.", code: "tsm" },
+                    { text: "Mendirikan software house pengembang game, penyedia jasa ISP/WiFi, atau mengelola toko retail berbasis e-commerce.", code: "tkj" }
+                ]
+            },
+            {
+                q: "Di sekolah, bagian materi pelajaran IPA Fisika atau Matematika mana yang paling mudah kamu pahami?",
+                options: [
+                    { text: "Gaya gesek, perpindahan energi panas mesin, dan hukum-hukum gerak mekanika roda empat.", code: "tkr" },
+                    { text: "Hukum Pascal tentang tekanan cairan/hidrolik dan keseimbangan beban berat.", code: "tab" },
+                    { text: "Sistem rotasi roda, rantai, gir, dan percepatan laju linier sepeda motor.", code: "tsm" },
+                    { text: "Logika aljabar, pengolahan data biner, dan algoritma pemecahan masalah matematika.", code: "tkj" }
+                ]
+            },
+            {
+                q: "Saat bekerja kelompok untuk menyelesaikan sebuah proyek praktek fisik, peran apa yang kamu inginkan?",
+                options: [
+                    { text: "Merawat bagian fungsional mekanis utama alat agar bisa berjalan lancar.", code: "tkr" },
+                    { text: "Mengoperasikan struktur penahan beban atau mengangkat bagian terberat dari proyek.", code: "tab" },
+                    { text: "Merakit instrumen kecil yang presisi agar alat tersebut gesit digerakkan.", code: "tsm" },
+                    { text: "Mengatur kabel kelistrikan sistem kontrol, atau membuat diagram jalannya program proyek.", code: "tkj" }
+                ]
+            },
+            {
+                q: "Lingkungan kerja ideal yang kamu bayangkan di masa depan adalah...",
+                options: [
+                    { text: "Bengkel mobil berukuran luas dengan lift hidrolik mobil dan alat diagnosis mesin serba otomatis.", code: "tkr" },
+                    { text: "Lingkungan industri tambang terbuka atau proyek konstruksi infrastruktur luar ruangan.", code: "tab" },
+                    { text: "Bengkel sepeda motor yang ramai pengunjung dengan suara raungan mesin motor.", code: "tsm" },
+                    { text: "Ruang kerja ber-AC yang nyaman dengan monitor resolusi tinggi, server jaringan, atau studio game.", code: "tkj" }
+                ]
+            },
+            {
+                q: "Perkembangan inovasi teknologi modern mana yang paling menarik perhatianmu saat ini?",
+                options: [
+                    { text: "Teknologi mobil listrik (EV) dengan baterai bertenaga tinggi serta sistem self-driving mobil.", code: "tkr" },
+                    { text: "Inovasi truk pengangkut otonom tanpa pengemudi yang bekerja di pertambangan raksasa.", code: "tab" },
+                    { text: "Mesin motor listrik berakselerasi instan dengan sasis aerodinamis modern.", code: "tsm" },
+                    { text: "Perkembangan Artificial Intelligence (AI) grafis, Game Virtual Reality (VR), dan jaringan satelit internet.", code: "tkj" }
+                ]
+            },
+            {
+                q: "Jika kamu mendengar nama HINO, apa hal pertama yang terlintas di kepalamu?",
+                options: [
+                    { text: "Truk kokoh bertenaga diesel luar biasa yang sistem permesinannya sangat menantang untuk dipelajari.", code: "tkr" },
+                    { text: "Alat angkut berat bermuatan puluhan ton di daerah tambang batubara/pasir.", code: "tab" },
+                    { text: "Kendaraan besar di jalan raya yang harus dihindari oleh para pengendara sepeda motor.", code: "tsm" },
+                    { text: "Perusahaan transportasi besar yang armada logistiknya pasti diatur menggunakan komputer server digital.", code: "tkj" }
+                ]
+            },
+            {
+                q: "Bagaimana sikapmu ketika mendapati sebuah benda elektronik atau mainan mekanik di rumahmu rusak?",
+                options: [
+                    { text: "Membongkarnya untuk melihat apakah gir atau piston mekaniknya masih bisa berputar.", code: "tkr" },
+                    { text: "Mengecek bagian bodi fisiknya, apakah ada besi yang retak, patah, atau minyak pelumas yang bocor.", code: "tab" },
+                    { text: "Mencoba menguji bagian kelistrikan sederhana, menyambung kabel putus dengan selotip hitam.", code: "tsm" },
+                    { text: "Mencari petunjuk skema rangkaian di internet sebelum melakukan tindakan pembongkaran sistem.", code: "tkj" }
+                ]
+            },
+            {
+                q: "Saat mengunjungi pameran industri atau teknologi, stand manakah yang akan kamu datangi terlebih dahulu?",
+                options: [
+                    { text: "Stand pameran mobil sport terbaru lengkap dengan demonstrasi pembukaan kap mesin mobil.", code: "tkr" },
+                    { text: "Stand demo ekskavator hidrolik raksasa yang mendemonstrasikan kekuatan pengerukan tanah.", code: "tab" },
+                    { text: "Stand motor modifikasi kustom retro dan balap sirkuit roda dua.", code: "tsm" },
+                    { text: "Stand pengenalan game karya developer lokal, instalasi jaringan fiber optik, dan perangkat VR.", code: "tkj" }
+                ]
+            },
+            {
+                q: "Jika kamu diajak berdiskusi tentang 'Sistem Pendingin', hal apa yang langsung terbayang?",
+                options: [
+                    { text: "Radiator air pendingin mobil bensin agar tidak mengalami overheat di jalan tol.", code: "tkr" },
+                    { text: "Sistem pendingin oli hidrolik pada alat berat yang bekerja 24 jam nonstop di lokasi tambang.", code: "tab" },
+                    { text: "Sistem pendingin cairan (liquid cooled) pada blok silinder motor sport cc besar.", code: "tsm" },
+                    { text: "Kipas pendingin (Heatsink) pada CPU komputer server agar tidak lambat saat memproses data.", code: "tkj" }
+                ]
+            },
+            {
+                q: "Aktivitas liburan luar ruangan mana yang paling kamu inginkan bersama teman-teman?",
+                options: [
+                    { text: "Roadtrip berkendara bersama mengendarai mobil SUV melewati jalanan berkelok.", code: "tkr" },
+                    { text: "Berkunjung ke pabrik baja besar atau bendungan hidrolik raksasa untuk belajar.", code: "tab" },
+                    { text: "Touring santai (Sunmori) naik motor ke daerah pegunungan berhawa sejuk.", code: "tsm" },
+                    { text: "Mengikuti kompetisi game (Esport LAN party) atau berkumpul mengerjakan coding program.", code: "tkj" }
+                ]
+            },
+            {
+                q: "Bau dan atmosfer apa yang menurutmu paling tidak mengganggu, bahkan cenderung kamu nikmati?",
+                options: [
+                    { text: "Bau oli transmisi mobil dan ruang bengkel mobil dengan peralatan serba rapi.", code: "tkr" },
+                    { text: "Bau minyak gemuk (grease), sisa bahan bakar solar mesin alat berat di area lapang.", code: "tab" },
+                    { text: "Bau asap pembakaran knalpot motor dua tak/empat tak dan bensin di bengkel motor.", code: "tsm" },
+                    { text: "Aroma kopi di ruangan ber-AC dingin yang tenang sembari ditemani deru kipas angin PC.", code: "tkj" }
+                ]
+            },
+            {
+                q: "Alat perkakas apa yang paling ingin kamu miliki dalam lemari penyimpanan pribadimu?",
+                options: [
+                    { text: "Satu set kunci shock lengkap untuk memperbaiki komponen mekanis mesin mobil.", code: "tkr" },
+                    { text: "Dongkrak botol hidrolik kekuatan 10 ton beserta kunci pas ukuran ekstra besar.", code: "tab" },
+                    { text: "Kunci T, tang lancip, kunci busi motor, serta alat scan injeksi portabel sepeda motor.", code: "tsm" },
+                    { text: "Obeng presisi set untuk bongkar laptop, tang crimping kabel internet, dan alat penguji LAN tester.", code: "tkj" }
+                ]
+            },
+            {
+                q: "Ketika mendengar istilah 'Kelas Industri Gamelab.id dan MD Mall', menurutmu kemampuan apa yang akan didapatkan?",
+                options: [
+                    { text: "Kemampuan memprogram sistem kendali kelistrikan dashboard mobil pintar.", code: "tkr" },
+                    { text: "Kemampuan untuk mendesain sistem mekanikal alat pengeruk berskala besar secara 3D.", code: "tab" },
+                    { text: "Kemampuan untuk mengiklankan bengkel motor kustom secara digital di media sosial.", code: "tsm" },
+                    { text: "Kemampuan membuat game petualangan seru, koding web dinamis, serta mengelola bisnis retail e-commerce.", code: "tkj" }
+                ]
+            },
+            {
+                q: "Film fiksi ilmiah atau aksi mana yang karakternya paling ingin kamu tiru?",
+                options: [
+                    { text: "Pembalap jalanan ahli mesin mekanis yang handal memodifikasi nitro mobil (seperti di Fast & Furious).", code: "tkr" },
+                    { text: "Pilot handal pengontrol robot raksasa penghancur monster besar (seperti di film Pacific Rim).", code: "tab" },
+                    { text: "Pembalap motor tangguh yang berani melibas tikungan ekstrem (seperti di film-film balap motor jalanan).", code: "tsm" },
+                    { text: "Hacker jenius atau programmer pembuat teknologi sistem cerdas (seperti Tony Stark / Mr. Robot).", code: "tkj" }
+                ]
+            },
+            {
+                q: "Bila kamu melihat skema gambar bergaris rumit, gambar mana yang paling mudah kamu pahami maknanya?",
+                options: [
+                    { text: "Peta kelistrikan lampu depan, wiper, dan dinamo starter mobil roda empat.", code: "tkr" },
+                    { text: "Aliran cairan hidrolik dari pompa utama menuju piston penggerak lengan alat berat.", code: "tab" },
+                    { text: "Skema kabel pengapian busi, karburator, dan koil kelistrikan sepeda motor.", code: "tsm" },
+                    { text: "Gambar topologi rute kabel jaringan internet kantor, server cloud, dan komputer client.", code: "tkj" }
+                ]
+            },
+            {
+                q: "Tantangan kerja mana yang akan paling membuatmu bersemangat untuk menyelesaikannya?",
+                options: [
+                    { text: "Menganalisis mobil mati total yang tidak bisa dideteksi oleh mekanik bengkel umum lainnya.", code: "tkr" },
+                    { text: "Mengecek penyebab crane hidrolik macet di tengah pembangunan proyek gedung bertingkat.", code: "tab" },
+                    { text: "Merakit kembali mesin sepeda motor balap agar tarikan gasnya responsif dan bertenaga penuh.", code: "tsm" },
+                    { text: "Mencegah serangan peretas (hacker) yang mengincar server database atau membuat program game bebas bug.", code: "tkj" }
+                ]
+            }
+        ];
+
+        // State Kuis
+        let currentQuestionIdx = 0;
+        let userAnswers = []; // Array untuk menyimpan kode jawaban ('tkr','tab','tsm','tkj') per index pertanyaan
+
+        // Fungsi Berpindah Tab
+        function switchTab(tabId) {
+            // Sembunyikan semua tab content
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            // Tampilkan tab yang dipilih
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            // Reset gaya tombol navigasi
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-white/20', 'text-white', 'shadow-sm');
+                btn.classList.add('text-sky-100', 'hover:bg-white/5');
+            });
+
+            // Aktifkan tombol yang dipilih
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-white/20', 'text-white', 'shadow-sm');
+                activeBtn.classList.remove('text-sky-100', 'hover:bg-white/5');
+            }
+
+            // Scroll ke atas halaman secara halus
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Jika masuk tab jurusan, default tampilkan detail TKR
+            if (tabId === 'jurusan') {
+                selectJurusan('tkr');
+            }
+        }
+
+        // Memulai Kuis Baru / Reset Kuis
+        function startQuiz() {
+            currentQuestionIdx = 0;
+            userAnswers = [];
+            document.getElementById('quiz-start').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-card').classList.remove('hidden');
+            
+            document.getElementById('total-questions-num').innerText = QUIZ_QUESTIONS.length;
+            showQuestion();
+        }
+
+        // Tampilkan Pertanyaan Aktif
+        function showQuestion() {
+            const qData = QUIZ_QUESTIONS[currentQuestionIdx];
+            document.getElementById('current-question-num').innerText = currentQuestionIdx + 1;
+            document.getElementById('question-text').innerText = qData.q;
+            
+            // Progress Bar & Persentase
+            const percent = ((currentQuestionIdx + 1) / QUIZ_QUESTIONS.length) * 100;
+            document.getElementById('quiz-progress').style.width = `${percent}%`;
+            document.getElementById('quiz-percent').innerText = `${Math.round(percent)}%`;
+
+            // Atur tombol 'Sebelumnya'
+            const prevBtn = document.getElementById('btn-prev-question');
+            if (currentQuestionIdx === 0) {
+                prevBtn.classList.add('opacity-30', 'pointer-events-none');
+            } else {
+                prevBtn.classList.remove('opacity-30', 'pointer-events-none');
+            }
+
+            // Generate Opsi Jawaban
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+
+            qData.options.forEach((opt, idx) => {
+                const button = document.createElement('button');
+                button.onclick = () => selectOption(opt.code);
+                
+                // Tambahkan kelas interaktif modern ramah sentuhan handphone (Touch Target min-height 48px)
+                button.className = "w-full text-left p-4 rounded-2xl border border-slate-200 hover:border-blue-500 hover:bg-blue-50/40 transition-all duration-200 flex items-start gap-3 group active:scale-[0.99]";
+                
+                const letter = String.fromCharCode(65 + idx); // A, B, C, D
+                button.innerHTML = `
+                    <span class="w-8 h-8 rounded-xl bg-slate-100 text-slate-700 font-bold flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors shrink-0 text-sm">
+                        ${letter}
+                    </span>
+                    <span class="text-xs sm:text-sm text-slate-700 font-medium pt-1.5 leading-relaxed">${opt.text}</span>
+                `;
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        // Saat Siswa Memilih Opsi Jawaban
+        function selectOption(code) {
+            userAnswers[currentQuestionIdx] = code;
+            if (currentQuestionIdx < QUIZ_QUESTIONS.length - 1) {
+                currentQuestionIdx++;
+                showQuestion();
+            } else {
+                calculateResults();
+            }
+        }
+
+        // Kembali ke Pertanyaan Sebelumnya
+        function prevQuestion() {
+            if (currentQuestionIdx > 0) {
+                currentQuestionIdx--;
+                showQuestion();
+            }
+        }
+
+        // Kalkulasi Skor Total Kuis
+        let topResultJurusanCode = 'tkr'; // State penyimpan rekomendasi tertinggi
+        function calculateResults() {
+            document.getElementById('quiz-card').classList.add('hidden');
+            const resultCard = document.getElementById('quiz-result');
+            resultCard.classList.remove('hidden');
+
+            // Hitung distribusi frekuensi pilihan jawaban
+            const counts = { tkr: 0, tab: 0, tsm: 0, tkj: 0 };
+            userAnswers.forEach(ans => {
+                if (counts[ans] !== undefined) {
+                    counts[ans]++;
+                }
+            });
+
+            // Cari kode jurusan dengan skor tertinggi
+            let highestCode = 'tkr';
+            let highestCount = -1;
+            for (const key in counts) {
+                if (counts[key] > highestCount) {
+                    highestCount = counts[key];
+                    highestCode = key;
+                }
+            }
+            topResultJurusanCode = highestCode;
+
+            // Tampilkan Skor Grafis
+            const scoresContainer = document.getElementById('results-scores-container');
+            scoresContainer.innerHTML = '';
+
+            // Map data skor
+            const sortedResults = Object.keys(counts).map(key => ({
+                code: key,
+                count: counts[key],
+                percentage: Math.round((counts[key] / QUIZ_QUESTIONS.length) * 100),
+                data: JURUSAN_DATA[key]
+            })).sort((a, b) => b.count - a.count);
+
+            sortedResults.forEach(item => {
+                const isTop = item.code === highestCode;
+                const barColorClass = item.code === 'tkr' ? 'bg-red-500' : (item.code === 'tab' ? 'bg-amber-500' : (item.code === 'tsm' ? 'bg-orange-500' : 'bg-blue-500'));
+                
+                const scoreRow = document.createElement('div');
+                scoreRow.className = "space-y-1.5";
+                scoreRow.innerHTML = `
+                    <div class="flex justify-between items-center text-xs sm:text-sm font-bold">
+                        <span class="flex items-center gap-2 text-slate-800">
+                            <i class="${item.data.icon} ${isTop ? 'text-amber-500 text-base' : 'text-slate-400'}"></i>
+                            ${item.data.nama} (${item.data.singkatan})
+                        </span>
+                        <span class="text-slate-700 font-extrabold bg-slate-100 px-2 py-0.5 rounded-md text-[11px]">${item.percentage}%</span>
+                    </div>
+                    <div class="h-3 bg-slate-100 rounded-full overflow-hidden">
+                        <div class="h-full rounded-full ${barColorClass} transition-all duration-1000" style="width: ${item.percentage}%"></div>
+                    </div>
+                `;
+                scoresContainer.appendChild(scoreRow);
+            });
+
+            // Tampilkan Detail Rekomendasi Utama
+            const topJurusan = JURUSAN_DATA[highestCode];
+            document.getElementById('top-jurusan-title').innerText = `${topJurusan.nama} (${topJurusan.singkatan})`;
+            document.getElementById('top-jurusan-desc').innerText = topJurusan.ringkasan;
+
+            // Informasi Kelas Industri Hasil Kuis
+            const industrialAlert = document.getElementById('top-jurusan-industrial-alert');
+            if (topJurusan.kelasIndustri && topJurusan.kelasIndustri.length > 0) {
+                industrialAlert.classList.remove('hidden');
+                let indText = `
+                    <p class="text-xs font-bold text-blue-900 flex items-center gap-1">
+                        <i class="fa-solid fa-industry text-blue-600"></i> Kelas Industri Kerjasama Utama:
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-2">
+                `;
+                topJurusan.kelasIndustri.forEach(ki => {
+                    indText += `<span class="bg-blue-100 text-blue-800 text-[10px] font-extrabold px-2.5 py-1 rounded-md border border-blue-200">${ki.nama}</span>`;
+                });
+                indText += `</div>`;
+                industrialAlert.innerHTML = indText;
+            } else {
+                industrialAlert.classList.add('hidden');
+            }
+        }
+
+        // Navigasi dari hasil kuis langsung ke detail jurusan
+        function viewJurusanDetailFromQuiz() {
+            switchTab('jurusan');
+            selectJurusan(topResultJurusanCode);
+        }
+
+        // Tampilkan Informasi Detail Jurusan di Tab "Jurusan"
+        function selectJurusan(jCode) {
+            // Reset tab selectors style
+            document.querySelectorAll('.j-selector-btn').forEach(btn => {
+                btn.classList.remove('border-blue-600', 'text-blue-600');
+                btn.classList.add('border-transparent', 'text-slate-500', 'hover:text-slate-800');
+            });
+            const activeBtn = document.getElementById(`btn-j-${jCode}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('border-transparent', 'text-slate-500', 'hover:text-slate-800');
+                activeBtn.classList.add('border-blue-600', 'text-blue-600');
+            }
+
+            const jData = JURUSAN_DATA[jCode];
+            const detailContainer = document.getElementById('jurusan-detail');
+
+            // Mapping warna aksen visual
+            const colorMap = {
+                red: 'text-red-600 border-red-500 bg-red-50',
+                amber: 'text-amber-600 border-amber-500 bg-amber-50',
+                orange: 'text-orange-600 border-orange-500 bg-orange-50',
+                blue: 'text-blue-600 border-blue-500 bg-blue-50'
+            };
+            const activeColorClasses = colorMap[jData.color] || 'text-slate-600 bg-slate-50';
+
+            // Generate HTML Kelas Industri
+            let kelasIndustriHTML = '';
+            if (jData.kelasIndustri && jData.kelasIndustri.length > 0) {
+                kelasIndustriHTML = `
+                    <div class="space-y-4">
+                        <h4 class="text-base sm:text-lg font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-building-circle-check text-blue-600"></i> Kelas Industri Berlisensi
+                        </h4>
+                        <div class="grid grid-cols-1 md:grid-cols-${jData.kelasIndustri.length} gap-6">
+                            ${jData.kelasIndustri.map(ki => `
+                                <div class="bg-gradient-to-br from-slate-50 to-blue-50/20 p-5 rounded-2xl border border-blue-100 flex flex-col justify-between">
+                                    <div class="space-y-2">
+                                        <div class="flex items-center justify-between">
+                                            <span class="bg-blue-600 text-white text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">${ki.nama}</span>
+                                            <span class="bg-emerald-100 text-emerald-800 text-[9px] font-bold px-2 py-0.5 rounded">Aktif</span>
+                                        </div>
+                                        <p class="text-xs text-slate-600 leading-relaxed pt-2">${ki.detail}</p>
+                                    </div>
+                                    <div class="mt-4 pt-4 border-t border-slate-200">
+                                        <p class="text-xs font-bold text-slate-700 mb-2">Keunggulan & Manfaat:</p>
+                                        <ul class="space-y-1.5">
+                                            ${ki.keuntungan.map(kunt => `
+                                                <li class="text-xs text-slate-600 flex items-start gap-1.5">
+                                                    <span class="text-blue-500 font-extrabold shrink-0">•</span> 
+                                                    <span>${kunt}</span>
+                                                </li>
+                                            `).join('')}
+                                        </ul>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            } else {
+                kelasIndustriHTML = `
+                    <div class="bg-slate-50 p-6 rounded-2xl border border-dashed border-slate-200 text-center">
+                        <p class="text-xs sm:text-sm text-slate-600 font-semibold">Program Kurikulum Standar Industri Nasional (Reguler)</p>
+                        <p class="text-[11px] text-slate-400 mt-1">Siswa dipersiapkan dengan modul kompetensi dasar nasional yang lengkap dan relevan untuk sertifikasi LSP-P1 Otomotif.</p>
+                    </div>
+                `;
+            }
+
+            // Render Detail Keseluruhan
+            detailContainer.innerHTML = `
+                <!-- Header Detail -->
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-slate-100 pb-6">
+                    <div class="flex items-center gap-4">
+                        <div class="p-4 rounded-2xl ${activeColorClasses.split(' ').slice(2).join(' ')} ${activeColorClasses.split(' ')[0]} text-3xl">
+                            <i class="${jData.icon}"></i>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">PROGRAM STUDI UNGgulAN</span>
+                            <h3 class="text-xl sm:text-2xl font-black text-slate-800">${jData.nama} (${jData.singkatan})</h3>
+                        </div>
+                    </div>
+                    <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold px-3 py-1.5 rounded-full">
+                        <i class="fa-solid fa-circle-check mr-1"></i> Terakreditasi Baik
+                    </span>
+                </div>
+
+                <!-- Deskripsi Singkat -->
+                <div class="space-y-2">
+                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Deskripsi Jurusan</h4>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${jData.ringkasan}</p>
+                </div>
+
+                <!-- Kelas Industri -->
+                ${kelasIndustriHTML}
+
+                <!-- Kurikulum & Prospek Kerja -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                    <!-- Apa yang Dipelajari -->
+                    <div class="space-y-4">
+                        <h4 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-book-open text-slate-400"></i> Fokus Pembelajaran Utama
+                        </h4>
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-100">
+                            <ul class="space-y-3">
+                                ${jData.pembelajaran.map(pem => `
+                                    <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-600">
+                                        <span class="w-5 h-5 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center shrink-0 mt-0.5 text-[9px]">
+                                            <i class="fa-solid fa-check"></i>
+                                        </span>
+                                        <span>${pem}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Prospek Karir / Karir Lulusan -->
+                    <div class="space-y-4">
+                        <h4 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-briefcase text-slate-400"></i> Prospek Karir Masa Depan
+                        </h4>
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-100">
+                            <ul class="space-y-3">
+                                ${jData.karir.map(kr => `
+                                    <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-600">
+                                        <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5 text-[9px]">
+                                            <i class="fa-solid fa-arrow-trend-up"></i>
+                                        </span>
+                                        <span class="font-medium text-slate-700">${kr}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Mengatur Halaman Pertama kali dimuat
+        window.onload = function() {
+            switchTab('beranda');
+        };
+    </script>
+</body>
+</html>
